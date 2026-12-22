@@ -1,0 +1,15 @@
+build/
+build-*/
+dist/
+/dependencies
+.venv/
+__pycache__/
+.DS_Store
+.clangd
+test_music/library/
+test_music/cover_flow_library/
+test_music/generated_library/
+
+.env
+.env.*
+release-assets/

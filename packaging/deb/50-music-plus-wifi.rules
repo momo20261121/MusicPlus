@@ -1,0 +1,9 @@
+// Optional system administrator policy example. Music+ does not install this rule.
+// Music+ Battery saver turns Wi-Fi off while it is on and back on afterwards. Music+ runs as the
+// desktop user, who may not switch Wi-Fi by default; this allows it for the netdev group, which
+// the desktop user belongs to.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.NetworkManager.enable-disable-wifi" && subject.isInGroup("netdev")) {
+        return polkit.Result.YES;
+    }
+});
